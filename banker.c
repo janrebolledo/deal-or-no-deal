@@ -1,8 +1,13 @@
+//Juan Byeon, Eric Dong, Ahmed Elnaggar, Nathan Hong, Jan Rebolledo Jimenez
 #include "banker.h"
 
+//Defining number of rounds, it will always be 9.
 #define NUM_OF_ROUNDS 9
 
+//used for banker offer calculations.
 static const int ROUND_PERCENT[NUM_OF_ROUNDS] = {15, 25, 35, 45, 55, 65, 75, 85, 95};
+
+
 
 long long calculateOffer(const GameState *game) {
 
@@ -15,10 +20,11 @@ long long calculateOffer(const GameState *game) {
 
   for(int i = 0; i < NUM_CASES; i++) {
 
-    if(!game -> opened[i]) {
+    if(!game-> opened[i]) {
 
-      total += game -> prizes[i];
+      total += game-> prizes[i];
       closed++;
+      
     }
   }
 
@@ -27,9 +33,11 @@ long long calculateOffer(const GameState *game) {
 
   long long average = total / closed;
 
+  
+
   //we must keep the round range in 1-9 because ROUND_PERCENT contains only 9
 
-  int round = game -> currentRound;
+  int round = game-> currentRound;
 
   if(round < 1)
     round = 1;

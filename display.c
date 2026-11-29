@@ -1,11 +1,17 @@
+//Juan Byeon, Eric Dong, Ahmed Elnaggar, Nathan Hong, Jan Rebolledo Jimenez
 #include <stdio.h>
 #include "display.h"
 
+
+//printing money
 void printMoney(long long cents) {
+  
   printf("$%lld.%02lld", cents / 100, cents % 100);
 }
 
+
 void printStats(const GameState *game) {
+  
   long long highest = -1;
   long long lowest = -1;
   long long total = 0;
@@ -16,6 +22,7 @@ void printStats(const GameState *game) {
   for(int i = 0; i < NUM_CASES; i++) {
 
     if(!game->opened[i]) {
+      
       long long prize = game ->prizes[i];
 
       if(highest == -1 || prize > highest)
@@ -30,6 +37,7 @@ void printStats(const GameState *game) {
   }
 
 
+  //stats page, formatted to be readable for users.
   printf("\n=============STATS=============\n");
   printf("Current round:          %d\n", game -> currentRound);
 
@@ -89,9 +97,10 @@ void printBoard(const GameState *game) {
     }
   }
 
-
+  //need to separate right and left
   int half = NUM_CASES / 2;
 
+  //prize board
   printf("\n+--------- PRIZE BOARD ---------+\n");
 
   for(int i = 0; i < half; i++) {
@@ -117,12 +126,31 @@ void printBoard(const GameState *game) {
 
   printf("+-------------------------------+\n");
 
-  
 
-    
+}
 
+void printOpened(const GameState *game) {
+
+  int first = 1; //this fixes the comma issue
+
+  printf("opened cases: ");
+
+  for(int i = 0; i < NUM_CASES; i++) {
+
+    if(game->opened[i]) {
+      //if not the first element, print comma
+      if (!first)
+	printf(", ");
+      
+      printf("%d", i + 1);
+      first = 0;
+      
+    }
+  }
+  if (first)
+    printf("none");
   
-  
+  printf("\n");
 
   
 }
