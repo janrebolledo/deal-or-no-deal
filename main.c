@@ -1,6 +1,6 @@
 // Juan Byeon, Eric Dong, Ahmed Elnaggar, Nathan Hong, Jan Rebolledo Jimenez
 // CS2600 Systems Programming Final Project
-//Doodoo prototype for game
+
 
 
 #include <stdio.h>
@@ -22,15 +22,19 @@ static const int CASES_PER_ROUND[NUM_OF_ROUNDS] = {6, 5, 4, 3, 2, 1, 1, 1, 1};
 static int readInput() {
   char line[100];
   int number;
-
+  
+  //handling for no input(exit input)
   if(fgets(line, sizeof(line), stdin) == NULL) {
     printf("\nBYE\n");
     exit(0);
   }
 
 
+  //check if player typed stat, 0 is match.
   if(strncmp(line, "stat", 4) == 0)
     return IN_STAT;
+  
+  //try pulling numbers from input.
   if(sscanf(line, "%d", &number) == 1)
     return number;
 
@@ -44,9 +48,11 @@ int main() {
   int choice;
   initializeGame(&game);
 
-  printf("\nDEAL OR NO DEAL\n\n");
+  printf("\n===DEAL OR NO DEAL===\n\n");
   printf("TYPE \"stat\" for STATS\n\n");
+  
   while(1) {
+    
     printf("pick case (1 - 26) : ");
     choice = readInput();
 
@@ -63,6 +69,7 @@ int main() {
   
 
   for(int round = 1; round <= NUM_OF_ROUNDS; round++) {
+    
     game.currentRound = round;
 
     int howManyOpen = CASES_PER_ROUND[round - 1];
@@ -71,6 +78,9 @@ int main() {
     printf("\nROUND %d: open %d case(s)\n", round, howManyOpen);
 
     while(howManyOpen > 0) {
+
+      printOpened(&game);
+      
       printf("open a case (%d left this round.): ", howManyOpen);
       choice = readInput();
 
@@ -80,15 +90,15 @@ int main() {
       else if(openCase(&game, choice)) {
 	printf("Case #%d had ", choice);
 	printMoney(game.prizes[choice - 1]);
-	printf("\n");
+	printf("\n\n");
 	howManyOpen--;
       }
       else
-	printf("can't open that one. pick a closed case that's not yours.\n");
+	printf("can't open that one. pick a closed case that's not yours.\n\n");
     }
     printBoard(&game);
-    
 
+    //banker offer
     game.lastOffer = calculateOffer(&game);
     printf("The banker offers: ");
     printMoney(game.lastOffer);
@@ -129,6 +139,7 @@ int main() {
 
   //keep or swap
 
+  //find one remaining case
   int otherCase = -1;
   for(int i = 0; i < NUM_CASES; i++) {
     if(!game.opened[i] && i != game.playerCase)
