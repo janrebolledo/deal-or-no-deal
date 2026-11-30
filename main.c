@@ -118,7 +118,7 @@ int main() {
       else if(choice == 1) {
 	printf("\nDEAL!!1! you won: "); 
 	printMoney(game.lastOffer);
-	printf("\nYour case had:; ");
+	printf("\nYour case had: ");
 	printMoney(game.prizes[game.playerCase]);
 	printf("\n");
 	return 0; //game over, exit.
@@ -159,7 +159,7 @@ int main() {
       printStats(&game);
     
     else if(choice == 1) {
-      printf("You kept your case.");
+      printf("You kept your case.\n");
       break;
     }
 
